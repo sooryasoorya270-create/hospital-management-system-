@@ -1,4 +1,6 @@
+
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}About Us | Medicare Hospital{% endblock %}
 
@@ -7,18 +9,23 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
+/* =====================================
+   GLOBAL
+===================================== */
+
 .about-page {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', sans-serif;
     color: #1e293b;
     background: #f8fafc;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
 }
 
-.about-page * {
+.about-page *,
+.about-page *::before,
+.about-page *::after {
     box-sizing: border-box;
 }
 
@@ -29,77 +36,70 @@
     margin-top: 0;
 }
 
-/* ========== COMMON ========== */
-
 .about-label {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: #0d9488;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
+    gap: 9px;
+    padding: 8px 17px;
     margin-bottom: 20px;
-    padding: 8px 18px;
-    background: rgba(13, 148, 136, 0.06);
-    border: 1px solid rgba(13, 148, 136, 0.15);
+    color: #0d9488;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
     border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
 }
 
 .about-title {
     color: #0f172a;
     font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 4vw, 46px);
-    font-weight: 700;
+    font-size: clamp(30px, 4vw, 44px);
     line-height: 1.25;
     margin-bottom: 20px;
-    letter-spacing: -0.5px;
-}
-
-.about-description {
-    color: #64748b;
-    font-size: 16px;
-    line-height: 1.9;
 }
 
 .about-divider {
     width: 60px;
     height: 4px;
+    margin-bottom: 26px;
     border-radius: 10px;
     background: linear-gradient(90deg, #0d9488, #5eead4);
-    margin: 0 0 28px;
 }
 
-/* ========== HERO ========== */
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .about-hero {
-    min-height: 560px;
-    position: relative;
+    min-height: 600px;
     display: flex;
     align-items: center;
+    position: relative;
     padding: 90px 7%;
     color: white;
+
     background:
         linear-gradient(
             105deg,
-            rgba(15, 40, 65, 0.92) 0%,
-            rgba(15, 40, 65, 0.80) 42%,
-            rgba(15, 40, 65, 0.45) 72%,
-            rgba(15, 40, 65, 0.10) 100%
+            rgba(8, 24, 35, 0.90) 0%,
+            rgba(8, 24, 35, 0.78) 40%,
+            rgba(8, 24, 35, 0.42) 72%,
+            rgba(8, 24, 35, 0.15) 100%
         ),
-        url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=2000&q=90')
-        center / cover no-repeat;
+        url("{% static 'images/medicare-hospital-front.png' %}")
+        center 55% / cover no-repeat;
+
     background-color: #1a2e3f;
-    overflow: hidden;
 }
 
 .about-hero::after {
-    content: '';
+    content: "";
     position: absolute;
-    bottom: 0;
     left: 0;
     right: 0;
+    bottom: 0;
     height: 100px;
     background: linear-gradient(to top, #f8fafc, transparent);
     pointer-events: none;
@@ -113,81 +113,66 @@
 
 .about-hero .about-label {
     color: #5eead4;
-    background: rgba(94, 234, 212, 0.08);
-    border-color: rgba(94, 234, 212, 0.2);
+    background: rgba(94, 234, 212, 0.10);
+    border-color: rgba(94, 234, 212, 0.25);
 }
 
 .about-hero h1 {
+    color: white;
     font-family: 'Playfair Display', serif;
     font-size: clamp(42px, 5.5vw, 68px);
-    line-height: 1.1;
+    line-height: 1.12;
     font-weight: 700;
-    letter-spacing: -1.5px;
-    margin-bottom: 26px;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+    text-shadow: 0 3px 15px rgba(0,0,0,.35);
 }
 
 .about-hero h1 span {
     color: #5eead4;
 }
 
-.about-hero > .about-hero-content > p {
+.about-hero-content > p {
     max-width: 560px;
     color: #e2e8f0;
     font-size: 17px;
     line-height: 1.9;
-    margin-bottom: 34px;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 32px;
 }
 
 .about-hero-btn {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    background: linear-gradient(135deg, #0d9488, #0f766e);
+    padding: 16px 30px;
     color: white;
-    text-decoration: none;
-    padding: 16px 32px;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
     border-radius: 8px;
+    text-decoration: none;
     font-size: 15px;
     font-weight: 700;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 6px 24px rgba(13, 148, 136, 0.35);
-    position: relative;
-    overflow: hidden;
-}
-
-.about-hero-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-    transition: left 0.6s;
-}
-
-.about-hero-btn:hover::before {
-    left: 100%;
+    box-shadow: 0 8px 25px rgba(13,148,136,.3);
+    transition: .3s ease;
 }
 
 .about-hero-btn:hover {
-    background: linear-gradient(135deg, #0f766e, #115e59);
     color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(13, 148, 136, 0.5);
+    background: #115e59;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(13,148,136,.4);
 }
 
 .about-hero-btn i {
-    transition: transform 0.3s;
+    transition: transform .3s ease;
 }
 
 .about-hero-btn:hover i {
     transform: translateX(5px);
 }
 
-/* ========== HIGHLIGHT STRIP ========== */
+/* =====================================
+   HIGHLIGHT CARDS
+===================================== */
 
 .about-highlights {
     max-width: 1100px;
@@ -198,19 +183,19 @@
 }
 
 .about-highlight-container {
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    padding: 32px 24px;
+    padding: 28px 22px;
+    background: white;
     border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(15,23,42,.09);
 }
 
 .about-highlight {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 16px;
     padding: 12px;
     border-right: 1px solid #e2e8f0;
@@ -221,24 +206,24 @@
 }
 
 .about-highlight-icon {
-    width: 54px;
-    height: 54px;
+    width: 55px;
+    height: 55px;
     flex-shrink: 0;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
-    color: #0d9488;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    color: #0d9488;
+    background: #f0fdfa;
     border: 1px solid #ccfbf1;
+    border-radius: 14px;
+    font-size: 22px;
 }
 
 .about-highlight h3 {
     color: #0f172a;
     font-size: 15px;
     font-weight: 700;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .about-highlight p {
@@ -247,15 +232,17 @@
     margin-bottom: 0;
 }
 
-/* ========== ABOUT CONTENT ========== */
+/* =====================================
+   ABOUT HOSPITAL
+===================================== */
 
 .about-content {
     max-width: 1200px;
     margin: auto;
-    padding: 110px 35px 90px;
+    padding: 110px 35px 95px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 80px;
+    gap: 75px;
     align-items: center;
 }
 
@@ -264,16 +251,14 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(32px, 3.5vw, 44px);
     line-height: 1.25;
-    font-weight: 700;
-    margin-bottom: 24px;
-    letter-spacing: -0.5px;
+    margin-bottom: 23px;
 }
 
 .about-text p {
     color: #64748b;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.95;
-    margin-bottom: 18px;
+    margin-bottom: 17px;
 }
 
 .about-image-wrap {
@@ -291,19 +276,18 @@
     background-image: radial-gradient(#0d9488 2px, transparent 2px);
     background-size: 15px 15px;
     opacity: .25;
-    z-index: 0;
 }
 
 .about-image {
     width: 100%;
     height: 420px;
-    object-fit: cover;
     display: block;
-    border-radius: 20px;
+    object-fit: cover;
     position: relative;
     z-index: 1;
-    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
-    transition: transform 0.4s ease;
+    border-radius: 20px;
+    box-shadow: 0 25px 55px rgba(15,23,42,.15);
+    transition: .4s ease;
 }
 
 .about-image:hover {
@@ -315,11 +299,11 @@
     bottom: 0;
     left: 0;
     width: 82%;
+    padding: 23px 26px;
     background: white;
-    padding: 24px 28px;
-    border-radius: 14px;
     border-left: 4px solid #0d9488;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15,23,42,.12);
     z-index: 2;
 }
 
@@ -327,39 +311,45 @@
     display: block;
     color: #0d9488;
     font-size: 10px;
-    letter-spacing: 2.5px;
     font-weight: 800;
+    letter-spacing: 2px;
     margin-bottom: 8px;
 }
 
 .about-image-caption h3 {
     color: #0f172a;
-    font-size: 19px;
-    margin-bottom: 0;
+    font-size: 18px;
     font-weight: 700;
+    margin-bottom: 0;
 }
 
-/* ========== MISSION AND VISION ========== */
-
-.mission-section {
-    padding: 100px 7%;
-    background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
-}
+/* =====================================
+   SECTION HEADING
+===================================== */
 
 .about-section-heading {
-    text-align: center;
     max-width: 720px;
-    margin: 0 auto 60px;
+    margin: 0 auto 55px;
+    text-align: center;
 }
 
 .about-section-heading .about-divider {
-    margin: 0 auto 28px;
+    margin: 0 auto 25px;
 }
 
-.about-section-heading p {
+.about-section-heading > p {
     color: #64748b;
-    font-size: 16px;
-    line-height: 1.85;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   MISSION AND VISION
+===================================== */
+
+.mission-section {
+    padding: 100px 7%;
+    background: linear-gradient(180deg, #f0fdfa, #f8fafc);
 }
 
 .mission-container {
@@ -373,45 +363,28 @@
 .mission-card {
     position: relative;
     overflow: hidden;
+    padding: 40px 36px;
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    padding: 42px 38px;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 5px 20px rgba(15,23,42,.04);
+    transition: .35s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-8px);
+    border-color: #99f6e4;
+    box-shadow: 0 20px 45px rgba(13,148,136,.12);
 }
 
 .mission-card::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     height: 4px;
     background: linear-gradient(90deg, #0d9488, #5eead4);
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.mission-card:hover::before {
-    opacity: 1;
-}
-
-.mission-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 50px rgba(13, 148, 136, 0.12);
-    border-color: #99f6e4;
-}
-
-.mission-card::after {
-    content: "";
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    background: #f0fdfa;
-    right: -45px;
-    bottom: -55px;
 }
 
 .mission-icon {
@@ -420,29 +393,26 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    margin-bottom: 25px;
     color: #0d9488;
-    font-size: 26px;
-    border-radius: 14px;
-    margin-bottom: 26px;
+    background: #f0fdfa;
     border: 1px solid #ccfbf1;
-    transition: all 0.35s ease;
+    border-radius: 14px;
+    font-size: 25px;
+    transition: .3s ease;
 }
 
 .mission-card:hover .mission-icon {
-    background: linear-gradient(135deg, #0d9488, #0f766e);
     color: white;
-    transform: scale(1.08) rotate(-3deg);
-    border-color: #0d9488;
-    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.3);
+    background: #0d9488;
+    transform: scale(1.08);
 }
 
 .mission-card h3 {
     color: #0f172a;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 700;
-    margin-bottom: 16px;
-    letter-spacing: -0.3px;
+    margin-bottom: 15px;
 }
 
 .mission-card p {
@@ -450,11 +420,11 @@
     font-size: 15px;
     line-height: 1.9;
     margin-bottom: 0;
-    position: relative;
-    z-index: 1;
 }
 
-/* ========== VALUES SECTION ========== */
+/* =====================================
+   VALUES
+===================================== */
 
 .values-section {
     padding: 100px 7%;
@@ -466,85 +436,66 @@
     margin: auto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    gap: 25px;
 }
 
 .value-card {
-    padding: 36px 30px;
+    padding: 35px 28px;
     background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-    position: relative;
-    overflow: hidden;
-}
-
-.value-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #0d9488, #5eead4);
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.value-card:hover::before {
-    opacity: 1;
+    box-shadow: 0 5px 20px rgba(15,23,42,.04);
+    transition: .35s ease;
 }
 
 .value-card:hover {
     transform: translateY(-8px);
     border-color: #99f6e4;
-    box-shadow: 0 20px 50px rgba(13, 148, 136, 0.12);
+    box-shadow: 0 18px 40px rgba(13,148,136,.11);
 }
 
 .value-icon {
     width: 58px;
     height: 58px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
-    color: #0d9488;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    margin-bottom: 24px;
-    transition: all 0.35s ease;
+    margin-bottom: 23px;
+    color: #0d9488;
+    background: #f0fdfa;
     border: 1px solid #ccfbf1;
+    border-radius: 14px;
+    font-size: 24px;
+    transition: .3s ease;
 }
 
 .value-card:hover .value-icon {
-    background: linear-gradient(135deg, #0d9488, #0f766e);
     color: white;
-    transform: scale(1.08) rotate(-3deg);
-    border-color: #0d9488;
-    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.3);
+    background: #0d9488;
+    transform: scale(1.08);
 }
 
 .value-card h3 {
     color: #0f172a;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
-    margin-bottom: 14px;
-    letter-spacing: -0.2px;
+    margin-bottom: 13px;
 }
 
 .value-card p {
     color: #64748b;
-    font-size: 15px;
-    line-height: 1.85;
+    font-size: 14px;
+    line-height: 1.9;
     margin-bottom: 0;
 }
 
-/* ========== PATIENT COMMITMENT BANNER ========== */
+/* =====================================
+   PATIENT COMMITMENT
+===================================== */
 
 .about-commitment {
     padding: 100px 7%;
-    background: linear-gradient(180deg, #f8fafc 0%, #f0fdfa 100%);
+    background: linear-gradient(180deg, #f8fafc, #f0fdfa);
 }
 
 .commitment-container {
@@ -561,8 +512,8 @@
     height: 400px;
     object-fit: cover;
     border-radius: 20px;
-    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
-    transition: transform 0.4s ease;
+    box-shadow: 0 25px 55px rgba(15,23,42,.15);
+    transition: .4s ease;
 }
 
 .commitment-image:hover {
@@ -574,15 +525,14 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(30px, 3.5vw, 40px);
     line-height: 1.25;
-    margin-bottom: 22px;
-    letter-spacing: -0.5px;
+    margin-bottom: 20px;
 }
 
-.commitment-text p {
+.commitment-text > p {
     color: #64748b;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.9;
-    margin-bottom: 26px;
+    margin-bottom: 25px;
 }
 
 .commitment-list {
@@ -594,10 +544,10 @@
 .commitment-list li {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
     margin-bottom: 16px;
-    color: #1e293b;
-    font-size: 15px;
+    color: #334155;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -607,40 +557,30 @@
     flex-shrink: 0;
 }
 
-/* ========== CONTACT CTA ========== */
+/* =====================================
+   CONTACT CTA
+===================================== */
 
 .about-cta {
     max-width: 1200px;
     margin: 0 auto 90px;
     padding: 60px 50px;
-    border-radius: 24px;
-    background:
-        linear-gradient(135deg, rgba(15, 40, 65, 0.92), rgba(13, 148, 136, 0.85)),
-        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85')
-        center / cover;
-    color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 30px;
-    box-shadow: 0 30px 80px rgba(15, 40, 65, 0.20);
     position: relative;
     overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(135deg, rgba(15,40,65,.95), rgba(13,148,136,.88)),
+        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85')
+        center / cover;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(15,40,65,.18);
 }
 
-.about-cta::before {
-    content: '\f21e';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    position: absolute;
-    right: -10px;
-    bottom: -40px;
-    font-size: 220px;
-    color: rgba(255, 255, 255, 0.04);
-    pointer-events: none;
-}
-
-.about-cta > div {
+.about-cta-content {
     position: relative;
     z-index: 1;
 }
@@ -649,23 +589,23 @@
     display: block;
     color: #5eead4;
     font-size: 11px;
-    letter-spacing: 3px;
     font-weight: 800;
-    margin-bottom: 14px;
+    letter-spacing: 2.5px;
+    margin-bottom: 13px;
     text-transform: uppercase;
 }
 
 .about-cta h2 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 3.5vw, 38px);
+    font-size: clamp(27px, 3.5vw, 38px);
     margin-bottom: 0;
 }
 
 .about-cta > p {
-    max-width: 380px;
-    color: #cbd5e1;
-    font-size: 15px;
-    line-height: 1.8;
+    max-width: 350px;
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.9;
     margin-bottom: 0;
     position: relative;
     z-index: 1;
@@ -676,81 +616,88 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    text-decoration: none;
-    background: white;
+    padding: 16px 26px;
     color: #0f766e;
-    padding: 16px 28px;
+    background: white;
     border-radius: 8px;
-    font-size: 15px;
+    text-decoration: none;
+    font-size: 14px;
     font-weight: 700;
-    transition: all 0.35s ease;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
     position: relative;
     z-index: 1;
+    transition: .3s ease;
 }
 
 .about-cta a:hover {
-    background: #f0fdfa;
-    transform: translateY(-3px);
     color: #115e59;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    background: #f0fdfa;
+    transform: translateY(-4px);
 }
 
 .about-cta a i {
-    transition: transform 0.3s;
+    transition: transform .3s ease;
 }
 
 .about-cta a:hover i {
     transform: translateX(5px);
 }
 
-/* ========== RESPONSIVE ========== */
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 1024px) {
     .about-content {
-        gap: 50px;
+        gap: 45px;
     }
 
     .values-container {
         grid-template-columns: repeat(2, 1fr);
     }
-}
-
-@media (max-width: 900px) {
-    .about-content {
-        gap: 35px;
-        padding: 90px 6% 70px;
-    }
-
-    .about-commitment {
-        padding: 80px 6%;
-    }
-
-    .commitment-container {
-        gap: 40px;
-    }
 
     .about-cta {
-        margin: 0 20px 70px;
-        flex-wrap: wrap;
+        margin-left: 20px;
+        margin-right: 20px;
     }
 }
 
 @media (max-width: 768px) {
-    .mission-container,
+    .about-content,
     .commitment-container {
         grid-template-columns: 1fr;
     }
 
-    .commitment-image {
-        height: 320px;
+    .about-content {
+        gap: 45px;
+        padding: 80px 25px;
+    }
+
+    .commitment-container {
+        gap: 35px;
+    }
+
+    .mission-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero {
+        min-height: 520px;
+    }
+
+    .about-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-cta > p {
+        max-width: 100%;
     }
 }
 
 @media (max-width: 650px) {
     .about-hero {
-        min-height: 480px;
-        padding: 70px 6%;
+        min-height: 490px;
+        padding: 65px 6%;
         background-position: center;
     }
 
@@ -758,7 +705,7 @@
         font-size: 38px;
     }
 
-    .about-hero > .about-hero-content > p {
+    .about-hero-content > p {
         font-size: 15px;
     }
 
@@ -769,24 +716,18 @@
 
     .about-highlight-container {
         grid-template-columns: 1fr;
-        padding: 18px;
+        padding: 15px;
     }
 
     .about-highlight {
         justify-content: flex-start;
         border-right: none;
         border-bottom: 1px solid #e2e8f0;
-        padding: 16px;
+        padding: 16px 10px;
     }
 
     .about-highlight:last-child {
         border-bottom: none;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
-        padding: 70px 22px;
-        gap: 35px;
     }
 
     .about-image {
@@ -798,16 +739,11 @@
         padding: 18px;
     }
 
-    .about-image-caption h3 {
-        font-size: 17px;
-    }
-
     .mission-section,
     .values-section {
         padding: 70px 22px;
     }
 
-    .mission-container,
     .values-container {
         grid-template-columns: 1fr;
     }
@@ -816,42 +752,26 @@
         padding: 32px 26px;
     }
 
-    .mission-card h3 {
-        font-size: 21px;
-    }
-
     .value-card {
-        padding: 30px 26px;
+        padding: 30px 25px;
     }
 
     .about-commitment {
-        padding: 65px 22px;
+        padding: 70px 22px;
     }
 
     .commitment-image {
         height: 280px;
     }
 
-    .commitment-text h2 {
-        font-size: 28px;
-    }
-
     .about-cta {
         margin: 0 15px 60px;
-        padding: 40px 28px;
-        flex-direction: column;
-        align-items: flex-start;
+        padding: 38px 25px;
+        gap: 22px;
     }
 
-    .about-cta::before {
-        font-size: 160px;
-        bottom: -30px;
-    }
-
-    .about-label {
-        font-size: 10px;
-        letter-spacing: 2.5px;
-        padding: 6px 14px;
+    .about-cta h2 {
+        font-size: 28px;
     }
 }
 
@@ -859,14 +779,24 @@
     .about-hero h1 {
         font-size: 32px;
     }
+
+    .about-hero-btn {
+        padding: 14px 22px;
+    }
 }
 </style>
 
+
 <div class="about-page">
 
-    <!-- ========== HERO SECTION ========== -->
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
     <section class="about-hero">
+
         <div class="about-hero-content">
+
             <span class="about-label">
                 <i class="fas fa-hospital"></i>
                 About Medicare
@@ -887,48 +817,77 @@
                 Meet Our Doctors
                 <i class="fas fa-arrow-right"></i>
             </a>
+
         </div>
+
     </section>
 
-    <!-- ========== HIGHLIGHTS ========== -->
+
+    <!-- =====================================
+         HIGHLIGHTS
+    ====================================== -->
+
     <section class="about-highlights">
+
         <div class="about-highlight-container">
+
             <div class="about-highlight">
+
                 <div class="about-highlight-icon">
                     <i class="fas fa-heart-pulse"></i>
                 </div>
+
                 <div>
                     <h3>Patient First</h3>
                     <p>Care with compassion</p>
                 </div>
+
             </div>
 
+
             <div class="about-highlight">
+
                 <div class="about-highlight-icon">
                     <i class="fas fa-user-doctor"></i>
                 </div>
+
                 <div>
                     <h3>Medical Expertise</h3>
                     <p>Doctor information and support</p>
                 </div>
+
             </div>
 
+
             <div class="about-highlight">
+
                 <div class="about-highlight-icon">
                     <i class="fas fa-calendar-check"></i>
                 </div>
+
                 <div>
                     <h3>Easy Appointments</h3>
                     <p>Convenient booking access</p>
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- ========== ABOUT HOSPITAL ========== -->
+
+    <!-- =====================================
+         ABOUT HOSPITAL
+    ====================================== -->
+
     <section class="about-content">
+
         <div class="about-text">
-            <span class="about-label">Who We Are</span>
+
+            <span class="about-label">
+                Who We Are
+            </span>
 
             <h2>
                 Your Health Is Our Priority
@@ -955,9 +914,12 @@
                 organized healthcare experience can help patients
                 make informed decisions about their care.
             </p>
+
         </div>
 
+
         <div class="about-image-wrap">
+
             <img
                 class="about-image"
                 src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=88"
@@ -966,16 +928,31 @@
             >
 
             <div class="about-image-caption">
+
                 <small>OUR COMMITMENT</small>
-                <h3>Better Health for a Brighter Future</h3>
+
+                <h3>
+                    Better Health for a Brighter Future
+                </h3>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- ========== MISSION AND VISION ========== -->
+
+    <!-- =====================================
+         MISSION AND VISION
+    ====================================== -->
+
     <section class="mission-section">
+
         <div class="about-section-heading">
-            <span class="about-label">Our Purpose</span>
+
+            <span class="about-label">
+                Our Purpose
+            </span>
 
             <h2 class="about-title">
                 Our Mission & Vision
@@ -988,41 +965,63 @@
                 We work towards a supportive and organized
                 healthcare experience.
             </p>
+
         </div>
 
+
         <div class="mission-container">
+
             <div class="mission-card">
+
                 <div class="mission-icon">
                     <i class="fas fa-bullseye"></i>
                 </div>
+
                 <h3>Our Mission</h3>
+
                 <p>
                     To support quality healthcare through
                     compassionate service, efficient hospital
                     management, and a continuous focus on
                     patient needs and well-being.
                 </p>
+
             </div>
 
+
             <div class="mission-card">
+
                 <div class="mission-icon">
                     <i class="fas fa-eye"></i>
                 </div>
+
                 <h3>Our Vision</h3>
+
                 <p>
                     To build a trusted healthcare environment
                     where patients feel supported and hospital
                     services are organized efficiently through
                     modern technology.
                 </p>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- ========== WHY CHOOSE US / VALUES ========== -->
+
+    <!-- =====================================
+         VALUES
+    ====================================== -->
+
     <section class="values-section">
+
         <div class="about-section-heading">
-            <span class="about-label">Why Medicare</span>
+
+            <span class="about-label">
+                Why Medicare
+            </span>
 
             <h2 class="about-title">
                 What Makes Us Different
@@ -1035,97 +1034,92 @@
                 accessible and creating a better organized
                 patient experience.
             </p>
+
         </div>
 
+
         <div class="values-container">
+
             <div class="value-card">
+
                 <div class="value-icon">
-                    <i class="fas fa-hand-holding-heart"></i>
+                    <i class="fas fa-heart"></i>
                 </div>
+
                 <h3>Compassionate Care</h3>
+
                 <p>
-                    We believe every patient deserves respect,
-                    understanding, and a supportive healthcare
-                    experience.
+                    We believe every patient deserves
+                    respect, understanding, and a
+                    supportive healthcare experience.
                 </p>
+
             </div>
 
+
             <div class="value-card">
+
                 <div class="value-icon">
-                    <i class="fas fa-user-md"></i>
+                    <i class="fas fa-shield-heart"></i>
                 </div>
-                <h3>Doctor Information</h3>
+
+                <h3>Trust & Respect</h3>
+
                 <p>
-                    Explore doctor profiles, specializations,
-                    and available medical department information
-                    through our platform.
+                    We value clear communication,
+                    patient privacy, and a respectful
+                    environment for everyone.
                 </p>
+
             </div>
 
-            <div class="value-card">
-                <div class="value-icon">
-                    <i class="fas fa-calendar-check"></i>
-                </div>
-                <h3>Appointment Access</h3>
-                <p>
-                    Access the appointment booking facility
-                    and manage your appointment information
-                    conveniently.
-                </p>
-            </div>
 
             <div class="value-card">
+
                 <div class="value-icon">
                     <i class="fas fa-laptop-medical"></i>
                 </div>
+
                 <h3>Modern Technology</h3>
+
                 <p>
-                    We use digital tools to organize hospital
-                    information and make essential services
-                    easier to access.
+                    We use organized digital services
+                    to make hospital information and
+                    appointment access more convenient.
                 </p>
+
             </div>
 
-            <div class="value-card">
-                <div class="value-icon">
-                    <i class="fas fa-stethoscope"></i>
-                </div>
-                <h3>Smart Recommendation</h3>
-                <p>
-                    Our symptom-based recommendation feature
-                    helps users explore doctors based on
-                    entered symptoms. It is not a diagnosis.
-                </p>
-            </div>
-
-            <div class="value-card">
-                <div class="value-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Patient Support</h3>
-                <p>
-                    We aim to provide a clear and organized
-                    platform for accessing hospital-related
-                    information and support.
-                </p>
-            </div>
         </div>
+
     </section>
 
-    <!-- ========== PATIENT COMMITMENT ========== -->
+
+    <!-- =====================================
+         PATIENT COMMITMENT
+    ====================================== -->
+
     <section class="about-commitment">
+
         <div class="commitment-container">
+
             <div>
+
                 <img
                     class="commitment-image"
                     src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=88"
                     alt="Healthcare professionals providing patient support"
                     loading="lazy"
                 >
+
             </div>
 
+
             <div class="commitment-text">
-                <span class="about-label">Our Commitment</span>
+
+                <span class="about-label">
+                    Our Commitment
+                </span>
 
                 <h2>
                     Your Well-being Comes First
@@ -1140,33 +1134,54 @@
                 </p>
 
                 <ul class="commitment-list">
+
                     <li>
                         <i class="fas fa-check-circle"></i>
                         Easy access to doctor information
                     </li>
+
                     <li>
                         <i class="fas fa-check-circle"></i>
                         Organized department details
                     </li>
+
                     <li>
                         <i class="fas fa-check-circle"></i>
                         Convenient appointment access
                     </li>
+
                     <li>
                         <i class="fas fa-check-circle"></i>
                         Patient-focused digital services
                     </li>
+
                 </ul>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- ========== CONTACT CTA ========== -->
+
+    <!-- =====================================
+         CONTACT SECTION
+    ====================================== -->
+
     <section class="about-cta">
-        <div>
-            <small>We Are Here to Help</small>
-            <h2>Let's Take Care of Your Health</h2>
+
+        <div class="about-cta-content">
+
+            <small>
+                We Are Here to Help
+            </small>
+
+            <h2>
+                Let's Take Care of Your Health
+            </h2>
+
         </div>
+
 
         <p>
             Have questions about our hospital, doctors,
@@ -1174,10 +1189,12 @@
             to help you find the information you need.
         </p>
 
+
         <a href="{% url 'contact' %}">
             Contact Us
             <i class="fas fa-arrow-right"></i>
         </a>
+
     </section>
 
 </div>

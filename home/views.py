@@ -9,10 +9,26 @@ from django.contrib import messages
 from django.utils import timezone
 from django import forms
 from django.contrib.auth.models import User
+from django.contrib.auth.views import LoginView
+from django.urls import reverse
+from django.contrib.auth.decorators import user_passes_test
 
 
 
 # Create your views here.
+
+def patient_required(view_func):
+    decorated_view = user_passes_test(
+        lambda user: (
+            user.is_authenticated
+            and not user.is_staff
+            and not user.is_superuser
+            and not hasattr(user, 'doctor_profile')
+        ),
+        login_url='login'
+    )(view_func)
+
+    return decorated_view
 
 def index(request):
     numbers={
@@ -48,7 +64,7 @@ def departments(request):
     return render(request,"departments.html",dict_dbt)
 
 
-
+@patient_required
 @login_required
 def booking(request):
 
@@ -269,13 +285,14 @@ def patient_dashboard(request):
 
     return render(request, 'patient_dashboard.html', context)
 
+
 @login_required
 def cancel_appointment(request, appointment_id):
 
     appointment = get_object_or_404(
-        Appointment,
+        Booking,
         id=appointment_id,
-        patient=request.user
+        user=request.user
     )
 
     if request.method == 'POST':
@@ -297,6 +314,109 @@ def cancel_appointment(request, appointment_id):
             )
 
     return redirect('patient_dashboard')
+
+
+
+
+@login_required
+def doctor_dashboard(request):
+
+    doctor_profile = get_object_or_404(
+        doctor,
+        user=request.user
+    )
+
+    appointments = Booking.objects.filter(
+        doctor_name=doctor_profile
+    ).order_by('-booking_ON', '-booking_time')
+
+    context = {
+        'doctor_profile': doctor_profile,
+        'appointments': appointments,
+        'total_appointments': appointments.count(),
+        'pending_appointments': appointments.filter(
+            status='Pending'
+        ).count(),
+        'confirmed_appointments': appointments.filter(
+            status='Confirmed'
+        ).count(),
+        'completed_appointments': appointments.filter(
+            status='Completed'
+        ).count(),
+        'cancelled_appointments': appointments.filter(
+            status='Cancelled'
+        ).count(),
+    }
+
+    return render(
+        request,
+        'doctor_dashboard.html',
+        context
+    )
+
+
+@login_required
+def update_doctor_appointment(request, appointment_id):
+
+    doctor_profile = get_object_or_404(
+        doctor,
+        user=request.user
+    )
+
+    appointment = get_object_or_404(
+        Booking,
+        id=appointment_id,
+        doctor_name=doctor_profile
+    )
+
+    if request.method == 'POST':
+
+        new_status = request.POST.get('status')
+
+        if new_status in ['Confirmed', 'Completed', 'Cancelled']:
+
+            appointment.status = new_status
+            appointment.save()
+
+            messages.success(
+                request,
+                'Appointment status updated successfully!'
+            )
+
+        else:
+            messages.error(
+                request,
+                'Invalid appointment status.'
+            )
+
+    return redirect('doctor_dashboard')
+
+
+
+class RoleBasedLoginView(LoginView):
+
+    def get_success_url(self):
+
+        # Respect a valid next URL if supplied
+        redirect_url = self.get_redirect_url()
+
+        if redirect_url:
+            return redirect_url
+
+        user = self.request.user
+
+        # Admin login
+        if user.is_superuser or user.is_staff:
+            return reverse('admin:index')
+
+        # Doctor login
+        if hasattr(user, 'doctor_profile'):
+            return reverse('doctor_dashboard')
+
+        # Patient login
+        return reverse('patient_dashboard')
+
+    
 
 
 

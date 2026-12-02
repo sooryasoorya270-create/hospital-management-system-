@@ -9,24 +9,42 @@ class dbt(models.Model):
     def __str__(self):
         return self.department_name
 
-class  doctor(models.Model):
-    doctor_name=models.CharField(max_length=100)
-    specialization=models.CharField(max_length=100)
-    doctor_dsc=models.TextField()
-    department_name=models.ForeignKey(dbt,on_delete=models.CASCADE)
-    doctor_image=models.ImageField(upload_to='doctor/',null=True,blank=True)
+
+class doctor(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='doctor_profile'
+    )
+
+    doctor_name = models.CharField(max_length=100)
+    specialization = models.CharField(max_length=100)
+    doctor_dsc = models.TextField()
+    department_name = models.ForeignKey(
+        dbt,
+        on_delete=models.CASCADE
+    )
+    doctor_image = models.ImageField(
+        upload_to='doctor/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.doctor_name
+
     
 
 class booking(models.Model):
 
     STATUS_CHOICES = [
-        ('Pending', 'Pending'),
-        ('Confirmed', 'Confirmed'),
-        ('Cancelled', 'Cancelled'),
-    ]
+    ('Pending', 'Pending'),
+    ('Confirmed', 'Confirmed'),
+    ('Completed', 'Completed'),
+    ('Cancelled', 'Cancelled'),
+]
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
